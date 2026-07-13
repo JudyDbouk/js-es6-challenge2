@@ -1,6 +1,15 @@
+:root{
+    --primary-pink:#d63384;
+    --light-pink:#ff85a2;
+    --dark-pink:#ff5d8f;
+    --purple:#9b5de5;
+    --light-purple:#cdb4db;
+    --white:#ffffff;
+}
+
 body{
     margin:0;
-    height:100vh;
+    min-height:100vh;
     font-family:Arial, sans-serif;
     background:linear-gradient(135deg, #ffe6f0, #f8e8ff);
 
@@ -10,8 +19,9 @@ body{
 }
 
 .container{
-    width:430px;
-    padding:45px 35px;
+    width:90%;
+    max-width:430px;
+    padding:40px;
     background:white;
     text-align:center;
     border-radius:25px;
@@ -20,12 +30,12 @@ body{
 
 h1{
     margin:0;
-    color:#d63384;
+    color:var(--primary-pink);
     font-size:38px;
 }
 
 .subtitle{
-    color:#9b5de5;
+    color:var(--purple);
     margin-top:10px;
     margin-bottom:35px;
 }
@@ -33,7 +43,7 @@ h1{
 #timer{
     font-size:60px;
     font-weight:bold;
-    color:#d63384;
+    color:var(--primary-pink);
     margin-bottom:35px;
 }
 
@@ -44,22 +54,50 @@ button{
     border:none;
     border-radius:25px;
     font-size:15px;
-    cursor:pointer;
-    color:white;
+    color:var(--white);
+    transition:opacity 0.3s, transform 0.3s;
 }
 
 #startBtn{
-    background:#ff85a2;
+    background:var(--light-pink);
 }
 
 #stopBtn{
-    background:#ff5d8f;
+    background:var(--dark-pink);
 }
 
 #resetBtn{
-    background:#cdb4db;
+    background:var(--light-purple);
 }
 
-button:hover{
+button:hover:not(:disabled){
     opacity:0.85;
+    transform:translateY(-2px);
+}
+
+button:focus-visible{
+    outline:3px solid var(--purple);
+    outline-offset:3px;
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+@media (max-width:480px){
+
+    .container{
+        padding:25px;
+    }
+
+    #timer{
+        font-size:42px;
+    }
+
+    button{
+        width:100%;
+        margin:8px 0;
+    }
+
 }

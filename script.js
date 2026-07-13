@@ -4,52 +4,57 @@ const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const resetBtn = document.getElementById("resetBtn");
 
-let seconds = 0;
-let minutes = 0;
+stopBtn.disabled = true;
+
 let interval = null;
+let startTime = 0;
+let elapsedTime = 0;
 
 const showTime = () => {
-    let sec = seconds;
-    let min = minutes;
+    const totalSeconds = Math.floor(elapsedTime / 1000);
 
-    if(sec < 10){
-        sec = "0" + sec;
-    }
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
-    if(min < 10){
-        min = "0" + min;
-    }
+    const hrs = String(hours).padStart(2, "0");
+    const min = String(minutes).padStart(2, "0");
+    const sec = String(seconds).padStart(2, "0");
 
-    timer.textContent = `${min}:${sec}`;
+    timer.textContent = `${hrs}:${min}:${sec}`;
 };
 
 const startTimer = () => {
+
     if(interval){
         return;
     }
 
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+
+    startTime = Date.now() - elapsedTime;
+
     interval = setInterval(() => {
-        seconds++;
-
-        if(seconds === 60){
-            seconds = 0;
-            minutes++;
-        }
-
+        elapsedTime = Date.now() - startTime;
         showTime();
-    }, 1000);
+    }, 100);
+
 };
 
 const stopTimer = () => {
     clearInterval(interval);
     interval = null;
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
 };
 
 const resetTimer = () => {
     stopTimer();
 
-    seconds = 0;
-    minutes = 0;
+    startTime = 0;
+    elapsedTime = 0;
 
     showTime();
 };

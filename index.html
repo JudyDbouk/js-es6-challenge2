@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+    name="description"
+    content="A responsive stopwatch built with HTML, CSS, and ES6 JavaScript.">   
+
     <title>Pink Stopwatch</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,12 +17,18 @@
         <h1>Stopwatch</h1>
         <p class="subtitle">Cute Timer</p>
 
-        <div id="timer">00:00</div>
+        <div
+        id="timer"
+        role="timer"
+        aria-live="polite"
+        aria-label="Elapsed time">
+        00:00:00
+</div>
 
         <div class="buttons">
-            <button id="startBtn">Start</button>
-            <button id="stopBtn">Stop</button>
-            <button id="resetBtn">Reset</button>
+            <button id="startBtn" aria-label="Start stopwatch">Start</button>
+            <button id="stopBtn" aria-label="Stop stopwatch">Stop</button>
+            <button id="resetBtn" aria-label="Reset stopwatch">Reset</button>
         </div>
     </div>
 
